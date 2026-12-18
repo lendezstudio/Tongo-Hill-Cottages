@@ -25,7 +25,7 @@
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) $('a', menu).focus();
+    if (open) $('.menu-panel', menu).focus({ preventScroll: true });
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
